@@ -1,7 +1,6 @@
 Silence uses systemd services to make everything work. 
 
 # silence - nginx website file
-You will need to change the proxy_pass line.  You should only have to change "CHANGEME" to your username if you cloned Silence to your home directory
 ```code
 server {
        listen 127.0.0.1:8080 default_server;  <---  Only change this line if you changed your torrc port, this shouldn't affect most people
@@ -17,7 +16,6 @@ server {
 ```
 
 # silence.service - systemd service file
-Similarly to the nginx website config, you will need to change the paths below to the correct Silence path. 
 ```code
 [Unit]
 Description=silence service
@@ -35,7 +33,6 @@ ExecStart=/usr/share/silence/virtualenvironment/bin/gunicorn --access-logfile - 
 WantedBy=multi-user.target
 ```
 # silence.socket - Silence socket file
-Again, you will need to change the line below to the Silence path
 ```code
 [Unit]
 Description=silence socket
