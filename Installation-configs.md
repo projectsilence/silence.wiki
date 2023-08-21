@@ -1,4 +1,4 @@
-Silence uses services to make everything work.  For that reason, there are some files you need to edit.
+Silence uses systemd services to make everything work. 
 
 # silence - nginx website file
 You will need to change the proxy_pass line.  You should only have to change "CHANGEME" to your username if you cloned Silence to your home directory
@@ -9,7 +9,7 @@ server {
 
        location / {
          include proxy_params;
-         proxy_pass http://unix:/home/CHANGEME/silence/app/silence_backend/silence.sock;  <---  CHANGE THIS LINE TO YOUR SILENCE PATH
+         proxy_pass http://unix:/usr/share/silence/silence.sock;
          allow 127.0.0.1;
          deny all;
        }
@@ -25,11 +25,11 @@ Requires=silence.socket
 After=network.target
 
 [Service]
-User=CHANGEME   <--  CHANGE THIS LINE TO YOUR USERNAME
+User=silencedaemon
 Group=www-data
-WorkingDirectory=/home/CHANGEME/silence/app/silence-backend/ <---  CHANGE THIS LINE TO YOUR SILENCE PATH
-Environment="PATH=/home/CHANGEME/silence/app/virtualenvironment/bin" <---  CHANGE THIS LINE TO YOUR SILENCE PATH
-ExecStart=/home/CHANGEME/silence/app/virtualenvironment/bin/gunicorn --access-logfile - --workers 3 --bind  unix:/home/CHANGEME/silence/app/silence_backend/silence.sock wsgi:app <---  CHANGE THIS LINE TO YOUR SILENCE PATH
+WorkingDirectory=/usr/share/silence
+Environment="PATH=/usr/share/silence/virtualenvironment/bin"
+ExecStart=/usr/share/silence/virtualenvironment/bin/gunicorn --access-logfile - --workers 3 --bind  unix:/usr/share/silence/silence.sock wsgi:app 
 
 [Install]
 WantedBy=multi-user.target
@@ -41,7 +41,7 @@ Again, you will need to change the line below to the Silence path
 Description=silence socket
 
 [Socket]
-ListenStream=/home/CHANGEME/silence/app/silence_backend/silence.sock <---  CHANGE THIS LINE TO YOUR SILENCE PATH
+ListenStream=/usr/share/silence/silence.sock 
 
 [Install]
 WantedBy=sockets.target
